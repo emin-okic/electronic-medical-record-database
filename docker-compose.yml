@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  mysql:
+    build: .
+    container_name: emr-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: emr
+      MYSQL_USER: emr_user
+      MYSQL_PASSWORD: emr_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init-db:/docker-entrypoint-initdb.d
+
+volumes:
+  mysql_data:
